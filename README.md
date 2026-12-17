@@ -43,6 +43,8 @@ A GitHub Actions workflow (`.github/workflows/ci.yml`) runs on every push:
 2. `go test ./...`
 3. `docker build`
 
-## AWS
+## AWS deployment
 
-I ran the container by hand on a small Amazon EC2 server (Amazon Linux 2023), with the network rules limited to my own IP address, and confirmed the `/health` endpoint answered from the browser. The server has since been shut down. An automatic deploy step is not built yet.
+A GitHub Actions job deploys the app to a temporary Amazon EC2 server (Amazon Linux 2023) when changes are merged into `main`. It logs in over SSH with a dedicated key stored as a GitHub secret, pulls the latest code, rebuilds the Docker image and restarts the container, then checks the `/health` endpoint.
+
+This was a learning project. I shut down the server and removed the keys and secrets afterward to avoid cost and exposure, so the deploy job no longer runs.
